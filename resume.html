@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Katie Kelley's résumé: education, experience, service, and skills." />
+    <title>Katie Kelley | Résumé</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+    <link href="css/styles.css?v=10" rel="stylesheet" />
+</head>
+<body id="page-top">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">PASSION</a>
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">Menu <i class="fas fa-bars"></i></button>
+            <div class="collapse navbar-collapse" id="navbarResponsive"><ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html#page-top">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="classes.html">Classes</a></li>
+                <li class="nav-item"><a class="nav-link active" href="resume.html">Résumé</a></li>
+            </ul></div>
+        </div>
+    </nav>
+    <main class="projects-section bg-light resume-page">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center"><div class="col-lg-9">
+                <p class="eyebrow text-uppercase">Résumé</p>
+                <h1>Katie Kelley</h1>
+                <p class="text-black-50">Brigham Young University student interested in brand marketing, wellness, and creating thoughtful experiences for people.</p>
+                <h2>Education</h2>
+                <p><strong>Brigham Young University, Marriott School of Business</strong> — Provo, Utah<br>B.S. in Pre-Marketing, expected April 2029 · GPA 3.78</p>
+                <h2>Experience</h2>
+                <p><strong>Nanny, Independent Contractor</strong> — Dallas, Texas · Jan–May 2024<br>Built relationships with more than 20 families through reliable communication, earned repeat bookings and referrals, and planned daily schedules and developmental activities for children ages 3 months to 12 years.</p>
+                <p><strong>Showroom Intern, 2Fourteen</strong> — Dallas, Texas · Jan–May 2024<br>Prepared showroom displays for buyer appointments, maintained inventory across multiple contemporary labels, and styled apparel and accessories to support visual merchandising.</p>
+                <p><strong>Creative Director & Artist, Small Business Owner</strong> — Aug 2022–Jan 2023<br>Designed and sold custom hand-painted ceramic gifts, using social media to market products and help fund two humanitarian trips.</p>
+                <h2>Leadership &amp; Service</h2>
+                <p><strong>Volunteer Representative</strong> — Kansas City, Missouri · Feb 2025–Jul 2026<br>Delivered daily seminars on service and life skills, adapted content to each audience, and completed leadership training with a team of 40–50 representatives.</p>
+                <p><strong>Community Build Volunteer</strong> — Fiji and Zimbabwe · 2023<br>Collaborated with volunteer teams on a village primary school in Fiji and sanitation infrastructure in Zimbabwe, working alongside local communities.</p>
+                <h2>Skills &amp; Interests</h2>
+                <p>Excel, SQL, brand marketing, visual curation, cross-cultural communication. Interested in health and wellness, fashion, and positive experiences.</p>
+                <p><a href="mailto:kelley10@byu.edu">kelley10@byu.edu</a> · <a href="https://www.linkedin.com/in/-katiekelley">LinkedIn</a></p>
+            </div></div>
+        </div>
+    </main>
+    <section class="resume-interest" id="formula-one">
+        <div class="container px-4 px-lg-5">
+            <div class="row gx-4 gx-lg-5 justify-content-center"><div class="col-lg-10">
+                <p class="eyebrow text-uppercase">Something fun I’m interested in</p>
+                <h2>Formula 1: the most dominant cars in history</h2>
+                <p class="text-black-50">I enjoy the strategy, engineering, and competition in Formula 1. This interactive Tableau visualization explores some of the most dominant cars in the sport’s history.</p>
+                <div class="tableau-frame">
+                    <iframe src="https://public.tableau.com/views/TheMostDominantF1CarsinHistoryF1/F1Dominance?:showVizHome=no&amp;:embed=true" title="Formula 1: the most dominant cars in history — interactive Tableau visualization" loading="lazy" allowfullscreen></iframe>
+                </div>
+            </div></div>
+        </div>
+    </section>
+    <script>
+        (() => {
+            const frame = document.querySelector('.tableau-frame');
+            const viz = frame.querySelector('iframe');
+            const fitViz = () => {
+                const scale = Math.min(1, frame.clientWidth / 1670);
+                viz.style.width = '1670px';
+                viz.style.height = '997px';
+                viz.style.transform = `scale(${scale})`;
+                frame.style.height = `${997 * scale}px`;
+            };
+            fitViz();
+            window.addEventListener('resize', fitViz);
+        })();
+    </script>
+    <footer class="footer bg-black small text-center text-white-50"><div class="container px-4 px-lg-5">Copyright &copy; Passion Pilates 2026</div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+</body>
+</html>

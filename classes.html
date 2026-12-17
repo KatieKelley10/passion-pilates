@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="Explore Reformer Pilates and Hot Pilates at Passion." />
+    <title>Classes | Passion Pilates</title>
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css?family=Varela+Round" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet" />
+    <link href="css/styles.css?v=16" rel="stylesheet" />
+</head>
+<body id="page-top">
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <div class="container px-4 px-lg-5">
+            <a class="navbar-brand" href="index.html">PASSION</a>
+            <button class="navbar-toggler navbar-toggler-right" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">Menu <i class="fas fa-bars"></i></button>
+            <div class="collapse navbar-collapse" id="navbarResponsive"><ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html#page-top">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="classes.html">Classes</a></li>
+                <li class="nav-item"><a class="nav-link" href="resume.html">Résumé</a></li>
+            </ul></div>
+        </div>
+    </nav>
+    <main>
+        <header class="classes-intro text-center">
+            <div class="container px-4 px-lg-5">
+                <p class="eyebrow">PASSION PILATES CLASSES</p>
+                <h1><span class="studio-pink">Two ways</span> <span class="studio-pink">to move.</span> <span class="studio-pink">Find your fit.</span></h1>
+                <p>Explore Reformer Pilates and Hot Pilates, then learn what makes each practice different.</p>
+            </div>
+        </header>
+        <section class="class-quiz-section" id="class-quiz">
+            <div class="container px-4 px-lg-5">
+                <div class="match-quiz" id="matchQuiz">
+                    <div id="quizWelcome">
+                        <p class="eyebrow">THE PILATES EDIT</p>
+                        <h2>Reformer or Hot Pilates?</h2>
+                        <p class="match-subtitle">Two workouts. Two different experiences. Let’s find the Pilates style that fits your goals, personality, and lifestyle.</p>
+                        <div class="match-icon" aria-hidden="true">✧</div>
+                        <button class="btn btn-primary" id="startMatchQuiz" type="button">Find your match <span aria-hidden="true">→</span></button>
+                    </div>
+                    <div id="matchQuestion" hidden>
+                        <p class="eyebrow" id="matchQuestionNumber"></p>
+                        <div class="match-progress" aria-hidden="true"><div id="matchProgressBar"></div></div>
+                        <h3 class="match-question" id="matchQuestionText"></h3>
+                        <div class="match-answers" id="matchAnswers"></div>
+                    </div>
+                    <div id="matchResult" hidden>
+                        <p class="eyebrow">YOUR PILATES PERSONALITY</p>
+                        <div class="match-icon" id="matchResultIcon" aria-hidden="true"></div>
+                        <h3 id="matchResultTitle"></h3>
+                        <p class="match-result-text" id="matchResultDescription"></p>
+                        <p class="match-result-text" id="matchResultDetails"></p>
+                        <button class="btn btn-primary" id="restartMatchQuiz" type="button">Take the quiz again <span aria-hidden="true">↻</span></button>
+                    </div>
+                    <p class="match-footnote">Every body is different. This quiz is a fun starting point for exploring movement preferences, not a medical or fitness assessment.</p>
+                </div>
+            </div>
+        </section>
+        <section class="signup-section reformer-section" id="reformer">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5"><div class="col-md-10 col-lg-8 mx-auto text-center">
+                    <p class="eyebrow">SPRING-RESISTANCE PRACTICE</p>
+                    <h2 class="mb-3">Reformer Pilates</h2>
+                    <p class="mb-4">The reformer is a sliding carriage machine with adjustable springs, a footbar, and straps. Exercises use its resistance to challenge control, coordination, and strength through a range of positions.</p>
+                    <p class="mb-4">Instructors can adjust spring tension and offer variations as you learn the equipment. Classes focus on deliberate movement and provide options for different experience levels.</p>
+                </div></div>
+            </div>
+        </section>
+        <section class="signup-section hot-pilates-section" id="hot-pilates">
+            <div class="container px-4 px-lg-5">
+                <div class="row gx-4 gx-lg-5"><div class="col-md-10 col-lg-8 mx-auto text-center">
+                    <p class="eyebrow">HEATED MAT PRACTICE</p>
+                    <h2 class="mb-3">Hot Pilates</h2>
+                    <p class="mb-4">Hot Pilates is a mat-based class in a heated room. The warmth sets the atmosphere for a focused, flowing sequence of bodyweight exercises, with attention to breath, control, and personal pacing. You can pause, modify, or rest whenever you need.</p>
+                    <p class="mb-4">New to heated classes? Arrive hydrated, wear comfortable layers you can move in, and let your instructor know it is your first visit so they can help you get oriented.</p>
+                </div></div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer bg-black small text-center text-white-50"><div class="container px-4 px-lg-5"><a href="index.html">Back to Passion home</a> · Copyright &copy; Passion Pilates 2026</div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/scripts.js"></script>
+    <script>
+        const matchQuestions = [
+            { question: 'What is your ideal workout atmosphere?', answers: [['Calm, focused, and intentional', 'reformer'], ['High-energy, upbeat, and motivating', 'hot'], ['I enjoy a little bit of both', 'both']] },
+            { question: 'What is your biggest fitness goal?', answers: [['Improve core strength, balance, and posture', 'reformer'], ['Build endurance and challenge myself', 'hot'], ['Build overall strength and confidence', 'both']] },
+            { question: 'How do you feel about working out in a heated room?', answers: [['I’d rather stay cool!', 'reformer'], ['Bring on the heat!', 'hot'], ['I’m open to trying it', 'both']] },
+            { question: 'Choose your workout personality.', answers: [['I love slow, controlled movements', 'reformer'], ['I love an energizing, flowing workout', 'hot'], ['I like switching up my routine', 'both']] },
+            { question: 'How do you want to feel after class?', answers: [['Strong, balanced, and refreshed', 'reformer'], ['Energized and accomplished', 'hot'], ['Proud that I showed up for myself', 'both']] }
+        ];
+        let matchIndex = 0;
+        let matchScores = { reformer: 0, hot: 0 };
+        const matchEl = id => document.getElementById(id);
+        matchEl('startMatchQuiz').addEventListener('click', () => {
+            matchIndex = 0; matchScores = { reformer: 0, hot: 0 };
+            matchEl('quizWelcome').hidden = true; matchEl('matchResult').hidden = true; matchEl('matchQuestion').hidden = false;
+            showMatchQuestion();
+        });
+        function showMatchQuestion() {
+            const current = matchQuestions[matchIndex];
+            matchEl('matchQuestionNumber').textContent = `QUESTION ${matchIndex + 1} OF ${matchQuestions.length}`;
+            matchEl('matchProgressBar').style.width = `${(matchIndex + 1) / matchQuestions.length * 100}%`;
+            matchEl('matchQuestionText').textContent = current.question;
+            const answers = matchEl('matchAnswers'); answers.replaceChildren();
+            current.answers.forEach(([label, value]) => {
+                const button = document.createElement('button'); button.type = 'button'; button.className = 'match-answer'; button.textContent = label;
+                button.addEventListener('click', () => {
+                    if (value === 'both') { matchScores.reformer++; matchScores.hot++; } else { matchScores[value]++; }
+                    if (++matchIndex < matchQuestions.length) showMatchQuestion(); else showMatchResult();
+                });
+                answers.append(button);
+            });
+        }
+        function showMatchResult() {
+            matchEl('matchQuestion').hidden = true; matchEl('matchResult').hidden = false;
+            let title, icon, description, details;
+            if (matchScores.reformer > matchScores.hot) {
+                title = 'Reformer Pilates may be your match'; icon = '✧';
+                description = 'You’re drawn to intentional movement, controlled strength, and learning how the equipment works.';
+                details = 'Explore spring resistance, flowing movements, and a focus on core strength in a Reformer class.';
+            } else if (matchScores.hot > matchScores.reformer) {
+                title = 'Hot Pilates may be your match'; icon = '☀';
+                description = 'You’re drawn to energy, bodyweight movement, and a heated studio setting.';
+                details = 'Try a dynamic mat class focused on strength and endurance. Hydrate and listen to your body.';
+            } else {
+                title = 'You’re a Pilates all-rounder'; icon = '♡';
+                description = 'You enjoy variety and don’t need to limit yourself to just one workout.';
+                details = 'Reformer and Hot Pilates offer different ways to move. Explore both and see which you enjoy.';
+            }
+            matchEl('matchResultIcon').textContent = icon; matchEl('matchResultTitle').textContent = title;
+            matchEl('matchResultDescription').textContent = description; matchEl('matchResultDetails').textContent = details;
+            matchEl('matchResult').querySelectorAll('.match-result-link').forEach(oldLink => oldLink.remove());
+            const link = document.createElement('a');
+            link.className = 'match-result-link';
+            link.href = matchScores.reformer === matchScores.hot ? '#reformer' : matchScores.reformer > matchScores.hot ? '#reformer' : '#hot-pilates';
+            link.textContent = matchScores.reformer === matchScores.hot ? 'Explore Reformer Pilates and Hot Pilates ↓' : matchScores.reformer > matchScores.hot ? 'Explore Reformer Pilates ↓' : 'Explore Hot Pilates ↓';
+            matchEl('matchResult').append(link);
+        }
+        matchEl('restartMatchQuiz').addEventListener('click', () => {
+            matchEl('matchResult').hidden = true; matchEl('quizWelcome').hidden = false;
+            matchEl('matchProgressBar').style.width = '0%';
+        });
+    </script>
+</body>
+</html>

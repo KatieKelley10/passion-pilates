@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilates Flashcards: Reformer and Hot Pilates</title>
+<style>
+  :root{--cream:#f7f3ec;--sage:#8aa58b;--deep:#3f5a46;--clay:#d98a63;--red:#c8452f;--ink:#26332a;--card:#fffdf9;--line:#e3dccd}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+  .wrap{width:min(100% - 32px,960px);margin:0 auto;padding:20px 0 0}
+  body.embedded .wrap{width:100%;max-width:none;padding:12px 0 0}
+  body.embedded .back-link{display:none}
+  body.embedded{--cream:#f5f0e8;--sage:#bd8390;--deep:#c8787e;--red:#a7435e;--ink:#302c28;--card:#fffdfa;--line:#e6ddd2;background:transparent;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+  body.embedded .wrap{max-width:900px;margin:0 auto;padding:8px 16px 20px}
+  body.embedded h1{color:#c8787e}
+  body.embedded h1,body.embedded .sub{text-align:center}
+  body.embedded h1{color:var(--deep);font-size:2rem}
+  body.embedded .sub{color:#625b53}
+  body.embedded #decks,body.embedded #modes{justify-content:center}
+  body.embedded .row{justify-content:center}
+  body.embedded .hud span{text-align:center;background:transparent;border:0;border-bottom:1px solid #d6c9bc;border-radius:0}
+  body.embedded .face{background:#a66b52;border-color:#8e5945;box-shadow:0 10px 28px #49372a12}
+  body.embedded .tag,body.embedded .hud b{color:#c8787e}
+  body.embedded .tag,body.embedded .hud,body.embedded .hud b,body.embedded .note,body.embedded .sub{color:#55483e}
+  body.embedded .term{color:var(--deep)}
+  body.embedded .face .tag,body.embedded .face .clue,body.embedded .face .term,body.embedded .face #expl{color:#fffdfa}
+  body.embedded button{border-color:#d6c9bc;color:var(--deep);background:#fffdfa}
+  body.embedded button.on,body.embedded button.primary{background:var(--deep);border-color:var(--deep);color:#fff}
+  body.embedded .opts button.right{background:#c8787e;border-color:#c8787e;color:#fff}
+  body.embedded .face{border-top:3px solid #c8787e}
+  body.embedded .opts button.wrong{background:var(--red);border-color:var(--red);color:#fff}
+  body.embedded .panel{background:#fffdfa;border-color:var(--line)}
+  .back-link{display:inline-block;margin-bottom:18px;color:var(--deep);font:600 .9rem system-ui,sans-serif;text-decoration:none}
+  .back-link:hover,.back-link:focus{text-decoration:underline}
+  h1{font-weight:normal;font-size:2rem;margin:0}
+  .sub{color:#6b7a6e;margin:4px 0 18px;font-family:system-ui,sans-serif;font-size:.95rem}
+  .ui{font-family:system-ui,sans-serif;font-size:.9rem}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  button{font:inherit;font-family:system-ui,sans-serif;font-size:.9rem;border:1px solid var(--deep);background:#fff;color:var(--deep);padding:8px 14px;border-radius:999px;cursor:pointer}
+  button.on,button.primary{background:var(--deep);color:#fff}
+  button:disabled{opacity:.45;cursor:default}
+  .hud{display:flex;justify-content:space-between;font-family:system-ui,sans-serif;margin-bottom:10px;color:#566}
+  .hud b{color:var(--deep);font-size:1.15rem}
+  .scene{perspective:900px;margin-bottom:14px}
+  .card{position:relative;min-height:210px;transition:transform .5s;transform-style:preserve-3d;cursor:default}
+  .card.flip{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+  .back{transform:rotateY(180deg)}
+  .tag{font-family:system-ui,sans-serif;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#6b7a6e;margin-bottom:10px}
+  .clue{font-size:1.2rem}
+  .term{font-size:1.8rem;color:var(--deep);margin-bottom:6px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:520px){.opts{grid-template-columns:1fr}}
+  .opts button{border-radius:12px;text-align:left;padding:12px;background:var(--card)}
+  .opts button.right{background:var(--sage);color:#fff;border-color:var(--sage)}
+  .opts button.wrong{background:var(--red);color:#fff;border-color:var(--red)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+  .note{font-family:system-ui,sans-serif;font-size:.8rem;color:#6b7a6e}
+  .wrap > .note:last-child{margin-bottom:0}
+  .hidden{display:none}
+  @media(max-width:520px){.opts{grid-template-columns:1fr}}
+  @media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="../index.html">← Back to Passion Pilates</a>
+  <h1>Pilates Flashcards</h1>
+  <p class="sub">Learn the reformer and hot Pilates vocabulary, then test yourself.</p>
+
+  <div class="row" id="decks"></div>
+  <div class="row" id="modes">
+    <button data-m="play" class="on">Quiz game</button>
+    <button data-m="study">Study cards</button>
+  </div>
+
+  <div id="game">
+    <div class="hud ui"><span>Question <b id="q">0</b>/10</span><span>Score <b id="score">0</b></span><span>Streak <b id="streak">0</b></span><span>Best <b id="best">0</b></span></div>
+    <div class="scene"><div class="card" id="card">
+      <div class="face"><div class="tag" id="ftag"></div><div class="clue" id="clue"></div></div>
+      <div class="face back"><div class="tag">Answer</div><div class="term" id="term"></div><div class="ui" id="expl"></div></div>
+    </div></div>
+    <div class="opts" id="opts"></div>
+    <div class="row" style="margin-top:12px"><button id="next" class="primary hidden">Next</button><button id="start" class="primary">Start game</button></div>
+    <div class="panel hidden" id="result"></div>
+  </div>
+
+  <div id="study" class="hidden">
+    <div class="scene"><div class="card" id="scard" style="cursor:pointer">
+      <div class="face"><div class="tag" id="stag"></div><div class="term" id="sterm"></div><div class="ui note">Tap the card to see the definition</div></div>
+      <div class="face back"><div class="tag">Definition</div><div class="clue" id="sdef"></div></div>
+    </div></div>
+    <div class="row"><button id="prev">Previous</button><button id="snext">Next</button><button id="shuf">Shuffle</button><span class="ui note" id="spos" style="align-self:center"></span></div>
+  </div>
+
+  <p class="note" style="margin-top:18px">General educational definitions. Move names and details can vary slightly between studios and teachers. Hot Pilates rooms are typically 85 to 100&deg;F.</p>
+</div>
+
+<script>
+if (new URLSearchParams(location.search).has('embedded')) document.body.classList.add('embedded');
+const CARDS = [
+ // Reformer parts
+ {d:'parts',t:'Carriage',c:'The padded platform you lie, sit, kneel or stand on that glides back and forth along the frame.'},
+ {d:'parts',t:'Footbar',c:'The adjustable bar at one end of the reformer that you press against with your feet or hands.'},
+ {d:'parts',t:'Springs',c:'Color-coded coils that give adjustable resistance, so you can make a move easier or harder.'},
+ {d:'parts',t:'Shoulder rests',c:'Padded blocks on the carriage that stop your shoulders from sliding when you push.'},
+ {d:'parts',t:'Headrest',c:'The adjustable pad that supports your head and neck when you lie on the carriage.'},
+ {d:'parts',t:'Straps',c:'Ropes with handles or loops, run through pulleys, used to work the arms or legs.'},
+ {d:'parts',t:'Frame',c:'The rails and base of the reformer that the carriage rolls on.'},
+ {d:'parts',t:'Pulleys',c:'The wheels that guide the ropes and straps as you pull them.'},
+ // Reformer moves
+ {d:'moves',t:'Footwork',c:'Opening reformer series: feet on the footbar, pressing the carriage out and bringing it back in. Warms up the legs.'},
+ {d:'moves',t:'Short Spine Massage',c:'Feet in the straps, you roll the spine up off the carriage one segment at a time.'},
+ {d:'moves',t:'Long Stretch',c:'A plank-style move with hands on the footbar while the carriage moves away and back.'},
+ {d:'moves',t:'Elephant',c:'Standing on the carriage with a rounded back and hands on the footbar, pressing the carriage back and forth.'},
+ {d:'moves',t:'Leg Springs',c:'Feet in the straps while you circle, open or press the legs against the spring tension.'},
+ {d:'moves',t:'Down Stretch',c:'A kneeling stretch on the carriage facing the footbar that lengthens and extends the spine.'},
+ {d:'moves',t:'Mermaid',c:'A seated side stretch that opens one side of the body, done on the reformer or the mat.'},
+ {d:'moves',t:'The Hundred',c:'A classic warm-up with 100 small arm pumps, usually five breaths in and five breaths out at a time.'},
+ // Hot Pilates / core terms
+ {d:'hot',t:'Hot Pilates',c:'Pilates done in a heated room, usually around 85 to 100 degrees Fahrenheit.'},
+ {d:'hot',t:'Powerhouse',c:"Pilates word for the body's center: the abs, lower back, hips and glutes."},
+ {d:'hot',t:'Neutral spine',c:'The natural curves of the spine with the pelvis level, rather than tucked or arched.'},
+ {d:'hot',t:'Roll-Up',c:'Lying down, you peel the spine off the mat one segment at a time to sit up, then roll back down.'},
+ {d:'hot',t:'Single-Leg Stretch',c:'Core move: one knee pulls in while the other leg extends, switching in a steady rhythm.'},
+ {d:'hot',t:'Teaser',c:'A V-shaped balance on the sit bones with legs and torso lifted.'},
+ {d:'hot',t:'Pelvic Curl',c:'Also called a bridge: you lift the hips off the mat one vertebra at a time.'},
+ {d:'hot',t:'Pulses',c:'Small repeated movements in a held position, common in hot class leg and glute work.'},
+ {d:'hot',t:'Savasana',c:'The final resting pose at the end of class, lying on your back to cool down and relax.'},
+ {d:'hot',t:'Heat exhaustion',c:'Overheating with dizziness, nausea, cramping or a racing heart. A reason to stop and cool down in a hot class.'},
+ {d:'hot',t:'Electrolytes',c:'Minerals such as sodium that you lose in sweat, which is why some people add them to water after hot classes.'}
+];
+const DECKS = {all:'All cards', parts:'Reformer parts', moves:'Reformer moves', hot:'Hot Pilates and core terms'};
+const TAGS = {parts:'Reformer part', moves:'Reformer move', hot:'Hot Pilates / core'};
+let deck = 'all', pool = [], round = [], qi = 0, score = 0, streak = 0, answered = false, missed = [];
+let sPool = [], si = 0, best = 0;
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; };
+const inDeck = () => CARDS.filter(c => deck === 'all' || c.d === deck);
+try { best = +localStorage.getItem('pilatesFlashBest') || 0; } catch(e){}
+$('best').textContent = best;
+
+function drawDecks(){
+  $('decks').innerHTML = Object.keys(DECKS).map(k => `<button data-d="${k}" class="${k===deck?'on':''}">${DECKS[k]}</button>`).join('');
+}
+$('decks').onclick = e => { const b = e.target.closest('button'); if (!b) return; deck = b.dataset.d; drawDecks(); resetGame(); startStudy(); };
+$('modes').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  [...$('modes').children].forEach(x => x.classList.toggle('on', x === b));
+  const play = b.dataset.m === 'play'; $('game').classList.toggle('hidden', !play); $('study').classList.toggle('hidden', play);
+  if (!play) startStudy(); };
+
+function resetGame(){ round = []; qi = 0; score = 0; streak = 0; $('q').textContent = 0; $('score').textContent = 0; $('streak').textContent = 0;
+  $('card').classList.remove('flip'); $('clue').textContent = 'Pick a deck, then press Start game.'; $('ftag').textContent = 'Ready'; $('opts').innerHTML = '';
+  $('next').classList.add('hidden'); $('start').classList.remove('hidden'); $('result').classList.add('hidden'); }
+
+function startGame(){
+  pool = inDeck(); round = shuffle(pool).slice(0, Math.min(10, pool.length)); qi = 0; score = 0; streak = 0; missed = [];
+  $('start').classList.add('hidden'); $('result').classList.add('hidden'); ask();
+}
+function ask(){
+  answered = false; const c = round[qi]; $('card').classList.remove('flip');
+  $('q').textContent = qi + 1; $('streak').textContent = streak; $('score').textContent = score;
+  $('ftag').textContent = TAGS[c.d] + ': which term is this?'; $('clue').textContent = c.c;
+  $('term').textContent = c.t; $('expl').textContent = '';
+  const others = shuffle(CARDS.filter(x => x.t !== c.t && (x.d === c.d || pool.length < 6))).slice(0, 3);
+  const opts = shuffle([c, ...others]);
+  $('opts').innerHTML = ''; opts.forEach(o => { const b = document.createElement('button'); b.textContent = o.t;
+    b.onclick = () => pick(b, o, c); $('opts').appendChild(b); });
+  $('next').classList.add('hidden');
+}
+function pick(btn, o, c){
+  if (answered) return; answered = true;
+  const ok = o.t === c.t;
+  [...$('opts').children].forEach(b => { b.disabled = true; if (b.textContent === c.t) b.classList.add('right'); });
+  if (ok){ streak++; score += 10 + Math.min(streak - 1, 5) * 2; } else { btn.classList.add('wrong'); streak = 0; missed.push(c); }
+  $('streak').textContent = streak; $('score').textContent = score;
+  $('expl').textContent = ok ? (streak > 1 ? `Correct! ${streak} in a row.` : 'Correct!') : 'Not quite. Remember this one for next time.';
+  $('card').classList.add('flip');
+  $('next').textContent = qi === round.length - 1 ? 'See results' : 'Next'; $('next').classList.remove('hidden');
+}
+$('next').onclick = () => { qi++; if (qi >= round.length) return finish(); ask(); };
+function finish(){
+  $('next').classList.add('hidden'); $('start').textContent = 'Play again'; $('start').classList.remove('hidden');
+  const isBest = score > best; if (isBest){ best = score; try { localStorage.setItem('pilatesFlashBest', best); } catch(e){} }
+  $('best').textContent = best;
+  const right = round.length - missed.length;
+  $('result').classList.remove('hidden');
+  $('result').innerHTML = `<h2 style="font-weight:normal;margin:0 0 6px">${right}/${round.length} correct${isBest ? ' (new best!)' : ''}</h2><p class="ui">Score ${score}</p>` +
+    (missed.length ? `<p class="ui">Review these:</p><ul class="ui">${missed.map(m => `<li><b>${m.t}</b>: ${m.c}</li>`).join('')}</ul>` : '<p class="ui">Perfect round. Try another deck.</p>');
+}
+$('start').onclick = startGame;
+
+function startStudy(){ sPool = shuffle(inDeck()); si = 0; showStudy(); }
+function showStudy(){ const c = sPool[si]; $('scard').classList.remove('flip');
+  $('stag').textContent = TAGS[c.d]; $('sterm').textContent = c.t; $('sdef').textContent = c.c; $('spos').textContent = `${si+1} of ${sPool.length}`; }
+$('scard').onclick = () => $('scard').classList.toggle('flip');
+$('snext').onclick = () => { si = (si + 1) % sPool.length; showStudy(); };
+$('prev').onclick = () => { si = (si - 1 + sPool.length) % sPool.length; showStudy(); };
+$('shuf').onclick = startStudy;
+
+drawDecks(); resetGame(); startStudy();
+</script>
+</body>
+</html>
